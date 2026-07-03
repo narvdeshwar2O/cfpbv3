@@ -1,38 +1,74 @@
 import { Card, CardContent } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
+import { cn, formatIndianNumber } from "@/lib/utils"
 import { Activity } from "lucide-react"
+import { useState } from "react"
+import { IndicatorColor } from "./stat-card"
 
 interface SplitStatCardProps {
   stats: {
     label: string
-    value: string | number
+    value: string | number | React.ReactNode
   }[]
   className?: string
+  indicatorColor?: IndicatorColor
 }
 
-export function SplitStatCard({ stats, className }: SplitStatCardProps) {
+const colorStyles: Record<IndicatorColor, { border: string, icon: string, bg: string }> = {
+  blue: { border: "border-l-blue-500", icon: "text-blue-500", bg: "bg-blue-500" },
+  emerald: { border: "border-l-emerald-500", icon: "text-emerald-500", bg: "bg-emerald-500" },
+  indigo: { border: "border-l-indigo-500", icon: "text-indigo-500", bg: "bg-indigo-500" },
+  amber: { border: "border-l-amber-500", icon: "text-amber-500", bg: "bg-amber-500" },
+  rose: { border: "border-l-rose-500", icon: "text-rose-500", bg: "bg-rose-500" },
+  violet: { border: "border-l-violet-500", icon: "text-violet-500", bg: "bg-violet-500" },
+}
+
+export function SplitStatCard({ stats, className, indicatorColor }: SplitStatCardProps) {
+  const [showActual, setShowActual] = useState(false)
   if (stats.length !== 2) return null
+  const color = indicatorColor ? colorStyles[indicatorColor] : null
 
   return (
-    <Card className={cn("bg-white border-slate-200 p-0 flex relative overflow-hidden group", className)}>
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity bg-indigo-500 pointer-events-none" />
-      {stats.map((stat, idx) => (
-        <CardContent 
-          key={idx} 
-          className={cn(
-            "flex-1 p-5 flex flex-col justify-center",
-            idx === 0 ? "border-r border-slate-100" : ""
-          )}
-        >
-          <div className="flex items-center gap-2 mb-2">
-            <Activity className="w-4 h-4 text-slate-400" />
-            <div className="text-slate-500 text-xs font-semibold tracking-wide uppercase">
-              {stat.label}
+    <Card 
+      onClick={() => setShowActual(!showActual)}
+      className={cn(
+        "bg-white border-slate-200 p-0 flex relative overflow-hidden group cursor-pointer select-none",
+        color ? `border-l-4 ${color.border}` : "",
+        className
+      )}
+    >
+      <div className={cn(
+        "absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity pointer-events-none",
+        color ? color.bg : "bg-indigo-500"
+      )} />
+      {stats.map((stat, idx) => {
+        let displayValue = stat.value;
+        if (typeof stat.value === "number") {
+          displayValue = showActual ? stat.value.toLocaleString('en-IN') : formatIndianNumber(stat.value);
+        } else if (typeof stat.value === "string") {
+          const numValue = Number(stat.value.replace(/,/g, ''));
+          if (!isNaN(numValue) && stat.value.trim() !== "") {
+            displayValue = showActual ? numValue.toLocaleString('en-IN') : formatIndianNumber(numValue);
+          }
+        }
+
+        return (
+          <CardContent 
+            key={idx} 
+            className={cn(
+              "flex-1 p-5 flex flex-col justify-center relative z-10",
+              idx === 0 ? "border-r border-slate-100" : ""
+            )}
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <Activity className={cn("w-4 h-4", color ? color.icon : "text-slate-400")} />
+              <div className="text-slate-500 text-xs font-semibold tracking-wide uppercase">
+                {stat.label}
+              </div>
             </div>
-          </div>
-          <div className="text-2xl font-bold text-slate-800 tracking-tight">{stat.value}</div>
-        </CardContent>
-      ))}
+            <div className="text-2xl font-bold text-slate-800 tracking-tight">{displayValue}</div>
+          </CardContent>
+        )
+      })}
     </Card>
   )
 }

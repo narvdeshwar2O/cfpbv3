@@ -135,3 +135,9 @@
 #devtools-indicator{
   visibility: hidden;
 }
+
+/* Hide amCharts 4 Watermark Logo */
+g[aria-labelledby$="-title"],
+g[class*="amcharts-Logo-group"] {
+  display: none !important;
+}

@@ -29,16 +29,16 @@ export const MIDDLE_METRICS = [
 ];
 
 export const CATEGORY_DATA = [
-  { name: 'Arrested', value: 400, fill: '#4f46e5' },   // indigo-600
-  { name: 'Convicted', value: 300, fill: '#6366f1' },  // indigo-500
-  { name: 'Externeee', value: 300, fill: '#818cf8' },  // indigo-400
-  { name: 'Deportee', value: 200, fill: '#0ea5e9' },   // sky-500
-  { name: 'UDB', value: 278, fill: '#38bdf8' },        // sky-400
-  { name: 'Civil', value: 189, fill: '#7dd3fc' },      // sky-300
-  { name: 'Suspect', value: 239, fill: '#14b8a6' },    // teal-500
-  { name: 'UIFP', value: 349, fill: '#2dd4bf' },       // teal-400
-  { name: 'Absconder', value: 100, fill: '#8b5cf6' },  // violet-500
-  { name: 'Interpol', value: 50, fill: '#a78bfa' },    // violet-400
+  { name: 'Arrested', value: 400, fill: '#ef4444' },   // red-500
+  { name: 'Convicted', value: 300, fill: '#f97316' },  // orange-500
+  { name: 'Externeee', value: 300, fill: '#eab308' },  // yellow-500
+  { name: 'Deportee', value: 200, fill: '#84cc16' },   // lime-500
+  { name: 'UDB', value: 278, fill: '#14b8a6' },        // teal-500
+  { name: 'Civil', value: 189, fill: '#06b6d4' },      // cyan-500
+  { name: 'Suspect', value: 239, fill: '#3b82f6' },    // blue-500
+  { name: 'UIFP', value: 349, fill: '#8b5cf6' },       // violet-500
+  { name: 'Absconder', value: 100, fill: '#ec4899' },  // pink-500
+  { name: 'Interpol', value: 50, fill: '#64748b' },    // slate-500
 ];
 
 export const STATE_DATA = [

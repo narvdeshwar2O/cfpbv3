@@ -9,8 +9,8 @@ import { useState } from "react"
 
 export function LoginForm() {
   const router = useRouter()
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const [email, setEmail] = useState("nafis@gov.in")
+  const [password, setPassword] = useState("admin")
   const [error, setError] = useState("")
 
   const [isLoading, setIsLoading] = useState(false)
@@ -22,11 +22,11 @@ export function LoginForm() {
 
     // Adding a slight delay to show the loading animation for better UX
     setTimeout(() => {
-      if (email === "admin@gmail.com" && password === "admin") {
+      if (email === "nafis@gov.in" && password === "admin") {
         localStorage.setItem('isLoggedIn', 'true')
         router.push("/")
       } else {
-        setError("Invalid credentials. Please use admin@gmail.com / admin")
+        setError("Invalid credentials. Please use nafis@gov.in / admin")
         setIsLoading(false)
       }
     }, 800)

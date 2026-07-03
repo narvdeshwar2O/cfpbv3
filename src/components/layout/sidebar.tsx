@@ -1,25 +1,42 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "@/constants/navigation";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function Sidebar() {
   const pathname = usePathname();
+  const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <aside className="w-72 h-full shrink-0 border-r border-slate-200 bg-slate-900 flex flex-col p-3 shadow-xl shadow-slate-900/10 z-10">
-      <div className="flex flex-col items-center justify-center mb-8 mt-3 shrink-0">
-        <div className="w-[90%]! bg-tranparent flex items-center justify-center mb-1">
-           <Image src="/logo.png" alt="Logo" width={259} height={80} className="w-full h-full object-contain" />
+    <aside className={cn(
+      "h-full shrink-0 border-r border-slate-200 bg-slate-900 flex flex-col p-3 shadow-xl shadow-slate-900/10 z-10 transition-all duration-300 relative",
+      isCollapsed ? "w-20" : "w-72"
+    )}>
+      <button
+        onClick={() => setIsCollapsed(!isCollapsed)}
+        className="absolute -right-3 top-6 bg-slate-800 text-slate-300 rounded-full p-1 border border-slate-600 hover:text-white hover:bg-slate-700 z-50 shadow-md"
+      >
+        {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
+      </button>
+
+      <div className="flex flex-col items-center justify-center mb-8 mt-3 shrink-0 overflow-hidden">
+        <div className="w-full px-2 bg-tranparent flex items-center justify-center mb-1">
+           <Image src="/logo.png" alt="Logo" width={259} height={80} className="w-full h-auto object-contain transition-all duration-300" />
         </div>
-        <h2 className="text-white font-bold tracking-wider text-[28px]">NAFIS</h2>
-        <p className="text-slate-400 text-xs font-medium uppercase tracking-widest">Dashboard</p>
+        {!isCollapsed && (
+          <>
+            <h2 className="text-white font-bold tracking-wider text-[28px]">NAFIS</h2>
+            <p className="text-slate-400 text-xs font-medium uppercase tracking-widest whitespace-nowrap">Dashboard</p>
+          </>
+        )}
       </div>
 
-      <nav className="flex flex-col gap-1.5 flex-1 overflow-y-auto pr-2">
+      <nav className="flex flex-col gap-1.5 flex-1 overflow-y-auto pr-2 overflow-x-hidden">
         {NAV_LINKS.map((link) => {
           const isActive = pathname === link.href;
           const Icon = link.icon;
@@ -28,8 +45,10 @@ export function Sidebar() {
             <Link
               key={link.href}
               href={link.href}
+              title={isCollapsed ? link.label : undefined}
               className={cn(
-                "w-full flex items-center gap-3 py-3 px-4 rounded-xl text-[18px] font-semibold transition-all duration-200 group",
+                "w-full flex items-center py-3 rounded-xl font-semibold transition-all duration-200 group",
+                isCollapsed ? "justify-center px-0" : "gap-3 px-4 text-[18px]",
                 isActive
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-900/20"
                   : "text-slate-100 hover:bg-slate-800 hover:text-white"
@@ -37,11 +56,11 @@ export function Sidebar() {
             >
               <Icon
                 className={cn(
-                  "w-6 h-6 transition-transform duration-200",
+                  "w-6 h-6 transition-transform duration-200 shrink-0",
                   isActive ? "text-white" : "text-slate-300 group-hover:text-white group-hover:scale-110"
                 )}
               />
-              {link.label}
+              {!isCollapsed && <span className="truncate">{link.label}</span>}
             </Link>
           );
         })}

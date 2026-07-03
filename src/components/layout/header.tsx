@@ -19,6 +19,7 @@ export function Header() {
   return (
     <header className="flex h-[73px] shrink-0 items-center justify-between bg-white border-b border-slate-200 px-6 sticky top-0 z-20">
       <div className="flex items-center gap-3">
+        {currentLink && <currentLink.icon className="w-6 h-6 text-indigo-600" />}
         <h1 className="text-xl font-bold text-slate-800 tracking-tight">
           {title}
         </h1>
